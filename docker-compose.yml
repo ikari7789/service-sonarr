@@ -9,7 +9,7 @@ services:
       PUID:
       PGID:
       TZ:
-    image: linuxserver/sonarr:latest
+    image: linuxserver/sonarr:develop
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=traefik"
