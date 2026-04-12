@@ -4,7 +4,26 @@ networks:
     external: true
 
 services:
+  postgres:
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sonarr-main}
+      POSTGRES_PASSWORD:
+      POSTGRES_USER: ${POSTGRES_USER:-sonarr}
+      TZ:
+    expose:
+      - 5432/tcp
+    image: postgres:18
+    restart: always
+    shm_size: 128mb
+    volumes:
+      - ./config:/sonarr-config
+      - ./postgres-initdb.d:/docker-entrypoint-initdb.d
+      - ./postgres:/var/lib/postgresql
+      - ./setup:/setup
+
   sonarr:
+    depends_on:
+      - postgres
     environment:
       PUID:
       PGID:
