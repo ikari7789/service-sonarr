@@ -9,6 +9,10 @@ services:
       TZ:
     expose:
       - 5432/tcp
+    labels:
+      - "traefik.enable=false"
     image: dimitri/pgloader
+    networks:
+      - traefik
     volumes:
       - ./config:/sonarr-config
