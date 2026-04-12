@@ -19,10 +19,10 @@ docker compose down sonarr
 ### Update `./config/config.xml` to include the Postgres connection
 
 ```xml
-<PostgresUser>sonarr</PostgresUser>
-<PostgresPassword>sonarr</PostgresPassword>
-<PostgresPort>5432</PostgresPort>
-<PostgresHost>postgres</PostgresHost>
+  <PostgresUser>sonarr</PostgresUser>
+  <PostgresPassword>sonarr</PostgresPassword>
+  <PostgresPort>5432</PostgresPort>
+  <PostgresHost>postgres</PostgresHost>
 ```
 
 ### Run the initial migrations
