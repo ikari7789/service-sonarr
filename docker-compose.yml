@@ -12,7 +12,11 @@ services:
       TZ:
     expose:
       - 5432/tcp
+    labels:
+      - "traefik.enable=false"
     image: postgres:18
+    networks:
+      - traefik
     restart: always
     shm_size: 128mb
     volumes:
