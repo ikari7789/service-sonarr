@@ -47,4 +47,3 @@ services:
       - ./config:/config
       - ./trash:/sonarr_trash
       - ${EXTERNAL_DATA_DIR}:${INTERNAL_DATA_DIR}
-      - ${EXTERNAL_DOWNLOAD_DIR}:${INTERNAL_DOWNLOAD_DIR}
